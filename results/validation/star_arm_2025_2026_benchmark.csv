@@ -1,0 +1,5 @@
+Method,Year,Interpretable_Rules,Coverage_Pct,Test_Accuracy_Pct
+Bouasker et al. (2025) Static Smart-Home ARM,2025,4,37.9,47.53
+Day-Ahead Persistence Baseline,2025,0,100.0,85.16
+Veldandi et al. (2026) Spark Random Forest,2026,0,100.0,75.27
+STAR-ARM (Proposed Unified Framework),2026,50,100.0,83.79

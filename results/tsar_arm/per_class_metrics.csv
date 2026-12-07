@@ -1,0 +1,4 @@
+Demand_Class,Support,Precision,Recall,F1_Score
+Low,319,0.9478,0.7962,0.8654
+Med,45,0.3191,0.6667,0.4317
+High,0,0.0,0.0,0.0

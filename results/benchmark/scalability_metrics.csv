@@ -1,0 +1,5 @@
+Scale,Records,Execution_Time_Sec,Throughput_Rows_Per_Sec,Rules_Mined
+1x,26268,23.73,1107.1,0
+10x,262680,17.57,14946.4,0
+25x,656700,18.26,35972.0,0
+50x,1313400,27.38,47976.7,0

@@ -1,0 +1,7 @@
+Ablation_Variant,Rules,Avg_Conf,Avg_Stability_Score,Coverage_Pct,Accuracy_Pct
+"1. Uniform Baseline (No Recency, No Pruning, No Stability)",74,0.721,0.721,99.45,73.63
+2. Uniform + Conf-Pruning Only [3],36,0.7431,0.7431,99.45,73.63
+3. Recency Only (lambda=0.003) [4],196,0.6636,0.6636,100.0,79.12
+4. Recency + Conf-Pruning [3]+[4],69,0.6903,0.6903,100.0,79.12
+5. TSAR-ARM Without LoadClusters (Weather + Season Only),50,0.6893,0.4885,100.0,85.44
+6. Full TSAR-ARM (Cluster + Recency + Pruning + Stability),69,0.6903,0.5066,100.0,78.02

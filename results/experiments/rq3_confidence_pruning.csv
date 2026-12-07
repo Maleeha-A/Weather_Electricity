@@ -1,0 +1,4 @@
+Discretization,Rules_Before_Pruning,Rules_After_Pruning,Redundant_Rules_Removed_Pct,Avg_Conf_After,Avg_Lift_After
+Equal-Width,0,0,0.0,0.0,0.0
+Equal-Frequency,0,0,0.0,0.0,0.0
+Clustering-Based,0,0,0.0,0.0,0.0

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+data/raw/
+data/processed/
+*.tar.gz
+*.parquet
+*.rar
+metastore_db/
+derby.log
+spark-warehouse/

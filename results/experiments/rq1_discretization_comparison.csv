@@ -1,0 +1,4 @@
+Method,Rules_Mined,Avg_Confidence,Max_Confidence,Avg_Lift,Execution_Time_s
+Equal-Width,0,0.0,0.0,0.0,7.64
+Equal-Frequency,0,0.0,0.0,0.0,7.3
+Clustering-Based,0,0.0,0.0,0.0,47.93

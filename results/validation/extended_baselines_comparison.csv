@@ -1,0 +1,6 @@
+Method,Type,Interpretable_Rules,Test_Accuracy_Pct
+Majority Class Fallback,Statistical Baseline,0,17.7
+Uniform ARM (No Recency),Static Rule Baseline,4,47.53
+Naive Persistence (t -> t+1),Time-Series Baseline,0,85.16
+Spark Random Forest (50 Trees),Black-Box ML Baseline,0,75.27
+STAR-ARM (Proposed Framework),Novel Hybrid ARM,50,83.79

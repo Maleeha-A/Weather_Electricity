@@ -1,0 +1,5 @@
+Model_Variant,Rules,Covered_Days,Rule_Matched_Acc_Pct,Fallback_Days,Fallback_Acc_Pct,Overall_Accuracy_Pct
+"1. Uniform (No Recency, No Pruning)",4,138/364 (37.9%),96.38,226/364 (62.1%),17.7,47.53
+2. Uniform + Pruning [3],4,138/364 (37.9%),96.38,226/364 (62.1%),17.7,47.53
+3. Recency-Weighted Only [4],191,364/364 (100.0%),83.79,0/364 (0.0%),0.0,83.79
+4. Combined: Recency + Pruning [3]+[4],50,364/364 (100.0%),83.79,0/364 (0.0%),0.0,83.79

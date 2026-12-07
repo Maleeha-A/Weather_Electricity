@@ -1,0 +1,4 @@
+Discretization_Method,Raw_Seasonal_Rules,Pruned_Rules_Delta002,Redundancy_Removed_Pct,Avg_Confidence,Max_Confidence,Avg_Lift,Runtime_s
+Equal-Width,212,18,91.51,0.8275,0.9619,1.2687,12.62
+Equal-Frequency,58,13,77.59,0.8827,0.9783,1.2121,9.99
+Clustering-Based,82,17,79.27,0.8398,0.9837,1.1808,35.53

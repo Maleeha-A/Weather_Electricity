@@ -1,0 +1,5 @@
+Model_Variant,Retained_Rules,Avg_Rule_Conf,Test_Coverage_Pct,NextDay_Accuracy_Pct
+"1. Uniform Weights (No Recency, No Pruning)",4,0.592,37.91,87.64
+2. Uniform + Conf-Improvement Pruning [3],4,0.592,37.91,87.64
+3. Recency-Weighted Only (lambda=0.003) [4],122,0.6871,97.25,85.71
+4. Combined: Recency + Conf-Pruning [3]+[4],32,0.6786,97.25,85.71
