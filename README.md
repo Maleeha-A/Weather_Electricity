@@ -42,7 +42,8 @@ A PySpark pipeline and experimental suite for **TSAR-ARM** (Temporal Stability-A
 
    pip install -r requirements.txt
    ```
-3. **PySpark Prerequisites:** Running the PySpark scripts locally requires a compatible **Java** installation (`JAVA_HOME` configured) and Hadoop setup on your machine.
+3. **PySpark 4.3.0 Prerequisites:** Running the PySpark scripts locally requires a compatible **Java** installation (`JAVA_HOME` configured) and Hadoop setup on your machine.
+Installed Java25 (Temurin), Hadoop 3.3.6
 
 ## Data
 
