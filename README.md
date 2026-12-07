@@ -29,7 +29,7 @@ A PySpark pipeline and experimental suite for **TSAR-ARM** (Temporal Stability-A
 
 1. Clone the repository and navigate into the project directory:
    ```bash
-   git clone [https://github.com/YOUR-USERNAME/Weather_Electricity.git](https://github.com/YOUR-USERNAME/Weather_Electricity.git)
+   https://github.com/Maleeha-A/Weather_Electricity.git
    cd Weather_Electricity
    ```
 2. Create and activate a virtual environment, then install dependencies:
