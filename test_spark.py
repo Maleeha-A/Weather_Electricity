@@ -1,5 +1,6 @@
 import os
-os.environ["HADOOP_HOME"] = "C:\\hadoop"
+from config import HADOOP_HOME
+os.environ["HADOOP_HOME"] = HADOOP_HOME
 from pyspark.sql import SparkSession
 
 spark = SparkSession.builder \
