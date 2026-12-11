@@ -1,6 +1,8 @@
-pyspark
-numpy
-pandas
-matplotlib
-scikit-learn
-scipy
+pyspark==4.3.0
+pandas<3.0.0
+numpy>=1.26,<3.0
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+pyarrow>=18.0.0
+psutil
