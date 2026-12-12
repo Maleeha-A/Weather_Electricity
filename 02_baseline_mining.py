@@ -227,7 +227,7 @@ df_disc.select("hour_ts", "Cluster", "T_bin", "H_bin", "W_bin", "aT_bin", "P_bin
        .toPandas().to_parquet(DISCRETIZED_CLUSTERED_PARQUET, index=False)
 
 t_total = time.time() - t_start
-print(f"\nTotal PySpark Baseline Execution Time: {t_total:.2f}s")
+print(f"\nTotal PySpark Baseline Execution Time: {t_total:.2f}s")   
 pd.concat([pd.read_csv("results/baseline/run_summary.csv"),
            pd.DataFrame([{"Metric": "Total_Time_s", "Value": round(t_total, 2)}])]) \
   .to_csv("results/baseline/run_summary.csv", index=False)
