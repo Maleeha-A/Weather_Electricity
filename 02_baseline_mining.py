@@ -1,9 +1,10 @@
 import os
+from config import HADOOP_HOME, HOURLY_RAW_PARQUET, DISCRETIZED_CLUSTERED_PARQUET
 import time
 import numpy as np
 import pandas as pd
 
-os.environ["HADOOP_HOME"] = "C:\\hadoop"
+os.environ["HADOOP_HOME"] = HADOOP_HOME
 
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
@@ -20,8 +21,11 @@ spark = SparkSession.builder \
 
 spark.sparkContext.setLogLevel("ERROR")
 
-# 1. Load preprocessed 2014-2016 hourly merged dataset
-pdf = pd.read_parquet("data/processed/homeA_hourly_clean.parquet")
+# 1. Load the UNREPAIRED 2014-2016 hourly merged dataset. The baseline deliberately
+# keeps the corrupted 2015-06-01 20:00 spike so it reproduces the base paper as
+# published (including its 1-row outlier cluster). All other scripts use the
+# repaired HOURLY_CLEAN_PARQUET.
+pdf = pd.read_parquet(HOURLY_RAW_PARQUET)
 df = spark.createDataFrame(pdf)
 total_rows = df.count()
 print(f"Loaded {total_rows} hourly observations for baseline mining.")
@@ -110,6 +114,14 @@ cluster_summary = df_clustered.groupBy("Cluster").agg(
     *[F.round(F.avg(c), 4).alias(c) for c in appliance_cols]
 ).orderBy("Cluster")
 cluster_summary.show(truncate=False)
+
+# Silhouette in the same raw-kW space the baseline clusters in (saved for 07; not hard-coded)
+from pyspark.ml.feature import VectorAssembler
+from pyspark.ml.evaluation import ClusteringEvaluator
+_sil_df = VectorAssembler(inputCols=appliance_cols, outputCol="raw_vec").transform(df_clustered) \
+    .withColumn("cid", F.regexp_extract("Cluster", r"(\d+)", 1).cast("int"))
+baseline_silhouette = ClusteringEvaluator(featuresCol="raw_vec", predictionCol="cid", metricName="silhouette").evaluate(_sil_df)
+print(f"Baseline silhouette (raw kW space): {baseline_silhouette:.4f}")
 
 # ==============================================================================
 # STAGE 2: WEATHER DISCRETIZATION (Exact rules from Discretize.java)
@@ -205,10 +217,18 @@ rules_cluster.show(25, truncate=False)
 # Save baseline outputs for comparison against our temporal-aware & adaptive model
 os.makedirs("results/baseline", exist_ok=True)
 cluster_summary.toPandas().to_csv("results/baseline/cluster_profiles.csv", index=False)
+pd.DataFrame([
+    {"Metric": "Silhouette_raw_kW", "Value": round(baseline_silhouette, 4)},
+    {"Metric": "Stage1_Clustering_Time_s", "Value": round(t_kmeans_end - t_kmeans_start, 2)},
+]).to_csv("results/baseline/run_summary.csv", index=False)
 rules_all.toPandas().to_csv("results/baseline/all_rules_sup01_conf09.csv", index=False)
 rules_cluster.toPandas().to_csv("results/baseline/weather_to_cluster_rules.csv", index=False)
 df_disc.select("hour_ts", "Cluster", "T_bin", "H_bin", "W_bin", "aT_bin", "P_bin", "S_bin", "I_bin", "D_bin") \
-       .toPandas().to_parquet("data/processed/homeA_discretized_clustered.parquet", index=False)
+       .toPandas().to_parquet(DISCRETIZED_CLUSTERED_PARQUET, index=False)
 
-print(f"\nTotal PySpark Baseline Execution Time: {time.time() - t_start:.2f}s")
+t_total = time.time() - t_start
+print(f"\nTotal PySpark Baseline Execution Time: {t_total:.2f}s")
+pd.concat([pd.read_csv("results/baseline/run_summary.csv"),
+           pd.DataFrame([{"Metric": "Total_Time_s", "Value": round(t_total, 2)}])]) \
+  .to_csv("results/baseline/run_summary.csv", index=False)
 spark.stop()
